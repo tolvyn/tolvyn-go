@@ -23,12 +23,11 @@ import (
 	"net/http"
 	"os"
 	"strings"
-	"time"
 
 	"github.com/tolvyn/tolvyn-go/internal/proxyurl"
 )
 
-const Version = "0.1.6"
+const Version = "0.1.7"
 
 // ClientOptions configures a TOLVYN SDK client.
 // All fields are optional except TolvynAPIKey (or TOLVYN_API_KEY env var).
@@ -210,9 +209,8 @@ type failOpenTransport struct {
 // "google" → X-Goog-Api-Key).
 func NewFailOpenTransport(proxyURL, providerURL, providerAPIKey, provider string, headers map[string]string) http.RoundTripper {
 	return &failOpenTransport{
-		base: &http.Transport{
-			ResponseHeaderTimeout: 30 * time.Second,
-		},
+		// No limit on the wait for an answer: a model may think for minutes, and the call is already sent.
+		base:           &http.Transport{},
 		tolvynProxyURL: proxyURL,
 		proxyHost:      proxyurl.HostOf(proxyURL),
 		providerURL:    providerURL,

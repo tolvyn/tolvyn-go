@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.1.7 — 2026-12-21
+
+### Fixed
+
+- **With fail-open on (the default), a call whose answer took more than 30 seconds to begin failed, and was sent three
+  times.** The client stopped waiting after 30 seconds, and the OpenAI and Anthropic SDKs then sent the call again,
+  while the provider worked on each one and may have billed it. The client no longer sets a limit on that wait. To set
+  your own, pass a context with a deadline. If your calls can take longer than 30 seconds, update.
+
 ## v0.1.6 — 2026-11-27
 
 ### Security
